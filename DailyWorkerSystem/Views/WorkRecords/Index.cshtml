@@ -1,0 +1,164 @@
+@model IEnumerable<DailyWorkerSystem.Models.WorkRecord>
+
+@{
+    ViewData["Title"] = "Work Records";
+}
+
+<div class="workrecords-page">
+
+    <div class="workrecords-header">
+
+        <div>
+
+            <div class="page-label">
+                Daily Worker System
+            </div>
+
+            <h1>
+                Work Records
+            </h1>
+
+            <p>
+                Manage daily work records and payments.
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="add-workrecord-btn">
+
+            <span class="plus-icon">+</span>
+            Add Work Record
+
+        </a>
+
+    </div>
+
+
+    <div class="workrecords-card">
+
+        <div class="table-container">
+
+            <table class="workrecords-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>WORKER</th>
+
+                        <th>WORKSHOP</th>
+
+                        <th>WORK DATE</th>
+
+                        <th>COMPANY PAID</th>
+
+                        <th>COMPANY INCREASE</th>
+
+                        <th>COMPANY DECREASE</th>
+
+                        <th>WORKER PAID</th>
+
+                        <th>WORKER INCREASE</th>
+
+                        <th>WORKER DECREASE</th>
+
+                        <th>NOTES</th>
+
+                        <th class="actions-column">
+                            ACTIONS
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <div class="worker-name">
+                                    @(item.Worker?.WorkerName ?? "-")
+                                </div>
+                            </td>
+
+                            <td>
+                                @(item.Worker?.Workshop?.WorkshopName ?? "-")
+                            </td>
+
+                            <td>
+                                @item.WorkDate.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.CompanyPaid.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.CompanyIncrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.CompanyDecrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.WorkerPaid.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.WorkerIncrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @item.WorkerDecrease.ToString("0.00")
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(item.Notes)
+                                    ? "-"
+                                    : item.Notes)
+                            </td>
+
+                            <td>
+
+                                <div class="workrecord-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.WorkRecordId"
+                                       class="workrecord-btn edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.WorkRecordId"
+                                       class="workrecord-btn details-btn">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.WorkRecordId"
+                                       class="workrecord-btn delete-btn">
+                                        Delete
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

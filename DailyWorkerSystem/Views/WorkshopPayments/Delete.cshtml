@@ -1,0 +1,99 @@
+﻿@model DailyWorkerSystem.Models.WorkshopPayment
+
+@{
+    ViewData["Title"] = "Delete Workshop Payment";
+}
+
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Daily Worker System</div>
+        <h1>Delete Workshop Payment</h1>
+        <p>Review the payment before deleting it.</p>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <div class="section-header">
+        <div>
+            <h2>Confirm Deletion</h2>
+            <p>This action cannot be undone.</p>
+        </div>
+    </div>
+
+    <div class="details-grid">
+
+        <div class="detail-item">
+            <span class="detail-label">Workshop</span>
+
+            <strong class="detail-value">
+                @(Model.Workshop?.WorkshopName ?? "Unknown Workshop")
+            </strong>
+        </div>
+
+
+        <div class="detail-item">
+            <span class="detail-label">Amount</span>
+
+            <strong class="detail-value">
+                @Model.Amount.ToString("N2")
+            </strong>
+        </div>
+
+
+        <div class="detail-item">
+            <span class="detail-label">Payment Date</span>
+
+            <strong class="detail-value">
+                @Model.PaymentDate.ToString("dd/MM/yyyy")
+            </strong>
+        </div>
+
+
+        <div class="detail-item">
+            <span class="detail-label">Notes</span>
+
+            <strong class="detail-value">
+                @(string.IsNullOrWhiteSpace(Model.Notes)
+                    ? "-"
+                    : Model.Notes)
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="delete-warning">
+        <strong>Are you sure you want to delete this payment?</strong>
+
+        <p>
+            The payment will be permanently removed from the system.
+        </p>
+    </div>
+
+
+    <form asp-action="Delete" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               asp-for="WorkshopPaymentId" />
+
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="danger-btn">
+                Delete Payment
+            </button>
+
+            <a asp-action="Index"
+               class="secondary-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

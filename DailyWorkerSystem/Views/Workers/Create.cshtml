@@ -1,0 +1,116 @@
+@model DailyWorkerSystem.Models.Worker
+
+@{
+    ViewData["Title"] = "Create Worker";
+}
+
+<div class="page-header">
+    <h1>Create Worker</h1>
+    <p>Add a new worker to the system.</p>
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkerName"
+                       class="form-label">
+                    Worker Name
+                </label>
+
+                <input asp-for="WorkerName"
+                       class="form-control"
+                       placeholder="Enter worker name" />
+
+                <span asp-validation-for="WorkerName"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkType"
+                       class="form-label">
+                    Work Type
+                </label>
+
+                <input asp-for="WorkType"
+                       class="form-control"
+                       placeholder="Enter work type" />
+
+                <span asp-validation-for="WorkType"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkshopId"
+                       class="form-label">
+                    Workshop
+                </label>
+
+                <select asp-for="WorkshopId"
+                        class="form-select">
+
+                    <option value="">
+                        -- Select Workshop --
+                    </option>
+
+                    @foreach (var workshop in ViewBag.Workshops)
+                    {
+                        <option value="@workshop.WorkshopId">
+                            @workshop.WorkshopName
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="WorkshopId"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+                    Notes
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Optional notes"></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Create Worker
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to List
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

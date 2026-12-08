@@ -1,0 +1,95 @@
+﻿@model IEnumerable<DailyWorkerSystem.Models.WorkshopPayment>
+
+@{
+    ViewData["Title"] = "Workshop Payments";
+}
+
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Daily Worker System</div>
+        <h1>Workshop Payments</h1>
+        <p>Manage expenses and payments for your workshops.</p>
+    </div>
+
+    <a asp-action="Create" class="primary-btn">
+        + Add Workshop Payment
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="section-header">
+        <div>
+            <h2>Workshop Payments</h2>
+            <p>All expenses paid for workshops.</p>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>WORKSHOP</th>
+                        <th>AMOUNT</th>
+                        <th>DATE</th>
+                        <th>NOTES</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var payment in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>
+                                    @(payment.Workshop?.WorkshopName ?? "Unknown Workshop")
+                                </strong>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    @payment.Amount.ToString("N2")
+                                </strong>
+                            </td>
+
+                            <td>
+                                @payment.PaymentDate.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(payment.Notes)
+                                    ? "-"
+                                    : payment.Notes)
+                            </td>
+
+                            <td>
+                                <a asp-action="Delete"
+                                   asp-route-id="@payment.WorkshopPaymentId"
+                                   class="danger-btn">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>No workshop payments yet.</h3>
+            <p>
+                Add a workshop payment to start tracking workshop expenses.
+            </p>
+
+            <a asp-action="Create" class="primary-btn">
+                + Add Workshop Payment
+            </a>
+        </div>
+    }
+
+</div>

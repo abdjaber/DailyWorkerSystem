@@ -1,0 +1,342 @@
+@model DailyWorkerSystem.Models.WorkRecord
+
+@{
+    ViewData["Title"] = "Work Record Details";
+
+    var finalWorkerAmount =
+        Model.WorkerPaid +
+        Model.WorkerIncrease -
+        Model.WorkerDecrease;
+
+    var companyAmount =
+        Model.CompanyPaid +
+        Model.CompanyIncrease -
+        Model.CompanyDecrease;
+}
+
+<div class="workrecord-details-page">
+
+    <!-- HEADER -->
+
+    <div class="details-header">
+
+        <div class="page-label">
+            Daily Worker System
+        </div>
+
+        <h1>
+            Work Record Details
+        </h1>
+
+        <p>
+            Details of the daily work record and payment calculation.
+        </p>
+
+    </div>
+
+
+    <!-- BASIC INFORMATION -->
+
+    <div class="worker-info-card">
+
+        <h2>
+            Work Record
+        </h2>
+
+
+        <div class="worker-info-grid">
+
+            <div class="info-item">
+
+                <span>
+                    Worker
+                </span>
+
+                <strong>
+                    @(Model.Worker?.WorkerName ?? "Unknown")
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Workshop
+                </span>
+
+                <strong>
+                    @(Model.Worker?.Workshop?.WorkshopName ?? "Unknown")
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Registration Date
+                </span>
+
+                <strong>
+                    @Model.RegistrationDate.ToString("dd/MM/yyyy")
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Work Date
+                </span>
+
+                <strong>
+                    @Model.WorkDate.ToString("dd/MM/yyyy")
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPANY CALCULATION -->
+
+    <div class="worker-summary-grid">
+
+        <div class="summary-card">
+
+            <h3>
+                Company Paid
+            </h3>
+
+            <div class="big-number">
+                @Model.CompanyPaid.ToString("0.00")
+            </div>
+
+            <p>
+                Company base payment
+            </p>
+
+        </div>
+
+
+        <div class="summary-card request-card">
+
+            <h3>
+                Company Amount
+            </h3>
+
+            <div class="big-number">
+                @companyAmount.ToString("0.00")
+            </div>
+
+            <p>
+                Company paid + increase - decrease
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- WORKER CALCULATION -->
+
+    <div class="worker-summary-grid">
+
+        <div class="summary-card">
+
+            <h3>
+                Worker Paid
+            </h3>
+
+            <div class="big-number">
+                @Model.WorkerPaid.ToString("0.00")
+            </div>
+
+            <p>
+                Original worker amount
+            </p>
+
+        </div>
+
+
+        <div class="summary-card request-card">
+
+            <h3>
+                Final Worker Amount
+            </h3>
+
+            <div class="big-number">
+                @finalWorkerAmount.ToString("0.00")
+            </div>
+
+            <p>
+                Worker paid + increase - decrease
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- CALCULATION TABLE -->
+
+    <div class="section-block">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Payment Calculation
+                </h2>
+
+                <p>
+                    Full calculation for this work record.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-container">
+
+                <table class="details-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                TYPE
+                            </th>
+
+                            <th>
+                                ORIGINAL
+                            </th>
+
+                            <th>
+                                INCREASE
+                            </th>
+
+                            <th>
+                                DECREASE
+                            </th>
+
+                            <th>
+                                FINAL
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Worker
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.WorkerPaid.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.WorkerIncrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.WorkerDecrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @finalWorkerAmount.ToString("0.00")
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Company
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.CompanyPaid.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.CompanyIncrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @Model.CompanyDecrease.ToString("0.00")
+                            </td>
+
+                            <td class="money-cell">
+                                @companyAmount.ToString("0.00")
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTES -->
+
+    <div class="worker-info-card">
+
+        <h2>
+            Notes
+        </h2>
+
+        <p>
+            @(string.IsNullOrWhiteSpace(Model.Notes)
+                ? "No notes for this record."
+                : Model.Notes)
+        </p>
+
+    </div>
+
+
+    <!-- ACTIONS -->
+
+    <div class="details-actions">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.WorkRecordId"
+           class="btn btn-primary">
+
+            Edit Record
+
+        </a>
+
+
+        <a asp-action="Index"
+           class="btn secondary-btn">
+
+            Back to Work Records
+
+        </a>
+
+    </div>
+
+</div>

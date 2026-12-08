@@ -1,0 +1,103 @@
+@model DailyWorkerSystem.Models.Worker
+
+@{
+    ViewData["Title"] = "Edit Worker";
+}
+
+<div class="page-header">
+    <h1>Edit Worker</h1>
+    <p>Update worker information.</p>
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <input type="hidden"
+                   asp-for="WorkerId" />
+
+            <div class="mb-3">
+
+                <label asp-for="WorkerName"
+                       class="form-label">
+                    Worker Name
+                </label>
+
+                <input asp-for="WorkerName"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkType"
+                       class="form-label">
+                    Work Type
+                </label>
+
+                <input asp-for="WorkType"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkshopId"
+                       class="form-label">
+                    Workshop
+                </label>
+
+                <select asp-for="WorkshopId"
+                        class="form-select">
+
+                    @foreach (var workshop in ViewBag.Workshops)
+                    {
+                        <option value="@workshop.WorkshopId">
+                            @workshop.WorkshopName
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+                    Notes
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4"></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

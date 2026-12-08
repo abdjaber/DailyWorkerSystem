@@ -1,0 +1,71 @@
+﻿@model DailyWorkerSystem.Models.CompanyPayment
+
+@{
+    ViewData["Title"] = "Delete Payment";
+}
+
+<div class="page-header">
+
+    <h1>Delete Payment</h1>
+
+</div>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h3>
+            Are you sure you want to delete this payment?
+        </h3>
+
+        <dl class="row mt-4">
+
+            <dt class="col-sm-3">
+                Workshop
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Workshop?.WorkshopName
+            </dd>
+
+            <dt class="col-sm-3">
+                Amount
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Amount.ToString("0.00")
+            </dd>
+
+            <dt class="col-sm-3">
+                Date
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.PaymentDate.ToString("dd/MM/yyyy")
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete"
+              method="post">
+
+            <input type="hidden"
+                   asp-for="CompanyPaymentId" />
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Delete
+            </button>
+
+            <a asp-controller="Workshops"
+               asp-action="Details"
+               asp-route-id="@Model.WorkshopId"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

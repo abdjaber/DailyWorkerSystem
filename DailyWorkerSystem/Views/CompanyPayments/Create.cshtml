@@ -1,0 +1,143 @@
+﻿@model DailyWorkerSystem.Models.CompanyPayment
+
+@{
+    ViewData["Title"] = "Add Company Payment";
+}
+
+<div class="page-header">
+
+    <h1>
+        Add Company Payment
+    </h1>
+
+    <p>
+        Record a payment received from the company.
+    </p>
+
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <div class="mb-4">
+
+            <strong>
+                Workshop:
+            </strong>
+
+            @ViewBag.Workshop.WorkshopName
+
+            <br />
+
+            <strong>
+                Company Total:
+            </strong>
+
+            @ViewBag.Workshop.CompanyTotal.ToString("0.00")
+
+            <br />
+
+            <strong>
+                Company Remaining:
+            </strong>
+
+            @ViewBag.Workshop.CompanyRemaining.ToString("0.00")
+
+        </div>
+
+
+        <form asp-action="Create"
+              method="post">
+
+            <input type="hidden"
+                   asp-for="WorkshopId" />
+
+
+            <div class="mb-3">
+
+                <label asp-for="Amount"
+                       class="form-label">
+
+                    Payment Amount
+
+                </label>
+
+                <input asp-for="Amount"
+                       class="form-control"
+                       type="number"
+                       step="0.01"
+                       min="0" />
+
+                <span asp-validation-for="Amount"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label asp-for="PaymentDate"
+                       class="form-label">
+
+                    Payment Date
+
+                </label>
+
+                <input asp-for="PaymentDate"
+                       class="form-control"
+                       type="datetime-local" />
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+
+                    Notes
+
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4">
+                </textarea>
+
+            </div>
+
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Add Payment
+
+            </button>
+
+
+            <a asp-controller="Workshops"
+               asp-action="Details"
+               asp-route-id="@Model.WorkshopId"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+
+}

@@ -1,0 +1,224 @@
+﻿@model IEnumerable<DailyWorkerSystem.Models.Workshop>
+
+@{
+    ViewData["Title"] = "Workshops";
+}
+
+<div class="workshops-page">
+
+    <!-- PAGE HEADER -->
+    <div class="workshops-header">
+
+        <div>
+
+            <div class="page-label">
+                Daily Worker System
+            </div>
+
+            <h1>
+                Workshops
+            </h1>
+
+            <p>
+                Manage workshops and view their financial information.
+            </p>
+
+        </div>
+
+
+        <a asp-action="Create"
+           class="add-workshop-btn">
+
+            <span class="plus-icon">
+                +
+            </span>
+
+            Add Workshop
+
+        </a>
+
+    </div>
+
+
+    <!-- WORKSHOPS TABLE -->
+    <div class="workshops-card">
+
+        <div class="table-container">
+
+            <table class="workshops-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            WORKSHOP
+                        </th>
+
+                        <th>
+                            COMPANY TOTAL
+                        </th>
+
+                        <th>
+                            COMPANY PAID
+                        </th>
+
+                        <th>
+                            COMPANY REMAINING
+                        </th>
+
+                        <th>
+                            WORKER TOTAL
+                        </th>
+
+                        <th>
+                            PROFIT
+                        </th>
+
+                        <th>
+                            WORKERS
+                        </th>
+
+                        <th class="actions-column">
+                            ACTIONS
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        var profit =
+                            item.CompanyTotal -
+                            item.WorkerTotal;
+
+                        <tr>
+
+                            <!-- Workshop -->
+                            <td>
+
+                                <div class="workshop-name">
+                                    @item.WorkshopName
+                                </div>
+
+                            </td>
+
+
+                            <!-- Company Total -->
+                            <td class="money-cell">
+
+                                @item.CompanyTotal.ToString("0.00")
+
+                            </td>
+
+
+                            <!-- Company Paid -->
+                            <td class="money-cell">
+
+                                @item.CompanyPaidTotal.ToString("0.00")
+
+                            </td>
+
+
+                            <!-- Company Remaining -->
+                            <td class="money-cell">
+
+                                @item.CompanyRemaining.ToString("0.00")
+
+                            </td>
+
+
+                            <!-- Worker Total -->
+                            <td class="money-cell">
+
+                                @item.WorkerTotal.ToString("0.00")
+
+                            </td>
+
+
+                            <!-- Profit -->
+                            <td>
+
+                                @if (profit >= 0)
+                                {
+                                    <span class="profit-positive">
+
+                                        @profit.ToString("0.00")
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="profit-negative">
+
+                                        @profit.ToString("0.00")
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Workers Count -->
+                            <td>
+
+                                <span class="workers-count">
+
+                                    @(item.Workers?.Count ?? 0)
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Actions -->
+                            <td>
+
+                                <div class="workshop-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.WorkshopId"
+                                       class="workshop-btn edit-btn">
+
+                                        Edit
+
+                                    </a>
+
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.WorkshopId"
+                                       class="workshop-btn details-btn">
+
+                                        Details
+
+                                    </a>
+
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.WorkshopId"
+                                       class="workshop-btn delete-btn">
+
+                                        Delete
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Daily Worker
+    </title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="brand">
+
+                <div class="brand-icon">
+                    DW
+                </div>
+
+                <div>
+                    <div class="brand-title">
+                        Daily Worker
+                    </div>
+
+                    <div class="brand-subtitle">
+                        Management System
+                    </div>
+                </div>
+
+            </a>
+
+
+            <div class="sidebar-section">
+                MAIN
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <!-- Dashboard -->
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">⌂</span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <!-- Workshops -->
+                <a asp-controller="Workshops"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▦</span>
+
+                    <span>
+                        Workshops
+                    </span>
+
+                </a>
+
+
+                <!-- Workers -->
+                <a asp-controller="Workers"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">♙</span>
+
+                    <span>
+                        Workers
+                    </span>
+
+                </a>
+
+
+                <!-- Work Records -->
+                <a asp-controller="WorkRecords"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▤</span>
+
+                    <span>
+                        Work Records
+                    </span>
+
+                </a>
+
+
+                <!-- Company Payments -->
+                <a asp-controller="CompanyPayments"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">$</span>
+
+                    <span>
+                        Company Payments
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SYSTEM -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-section">
+                    SYSTEM
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Privacy"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">⚙</span>
+
+                    <span>
+                        Privacy
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+        <div class="main-area">
+
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+
+                    <div class="topbar-small">
+                        Daily Worker System
+                    </div>
+
+                    <div class="topbar-title">
+                        @ViewData["Title"]
+                    </div>
+
+                </div>
+
+
+                <div class="system-status">
+
+                    <span class="status-dot"></span>
+
+                    System Online
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <main class="page-content">
+
+                @RenderBody()
+
+            </main>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <span>
+                    © 2026 Daily Worker System
+                </span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false)
+
+</body>
+
+</html>

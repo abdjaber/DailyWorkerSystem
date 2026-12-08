@@ -1,0 +1,77 @@
+@model IEnumerable<DailyWorkerSystem.Models.Worker>
+
+@{
+    ViewData["Title"] = "Workers";
+}
+
+<h1>Workers</h1>
+
+<p>
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add Worker
+    </a>
+</p>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Worker Name</th>
+            <th>Work Type</th>
+            <th>Workshop</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.WorkerName
+                </td>
+
+                <td>
+                    @item.WorkType
+                </td>
+
+                <td>
+                    @item.Workshop.WorkshopName
+                </td>
+
+                <td>
+                    @item.Notes
+                </td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.WorkerId"
+                       class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.WorkerId"
+                       class="btn btn-sm btn-info">
+                        Details
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.WorkerId"
+                       class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

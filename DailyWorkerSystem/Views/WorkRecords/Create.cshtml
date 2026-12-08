@@ -1,0 +1,230 @@
+@model DailyWorkerSystem.Models.WorkRecord
+
+@{
+    ViewData["Title"] = "Create Work Record";
+}
+
+<div class="page-header">
+
+    <h1>Create Work Record</h1>
+
+    <p>
+        Record the daily payment for a worker.
+    </p>
+
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <form asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkerId"
+                       class="form-label">
+                    Worker
+                </label>
+
+                <select asp-for="WorkerId"
+                        class="form-select">
+
+                    <option value="">
+                        -- Select Worker --
+                    </option>
+
+                    @foreach (var worker in ViewBag.Workers)
+                    {
+                        <option value="@worker.WorkerId">
+                            @worker.WorkerName -
+                            @worker.Workshop?.WorkshopName
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="WorkerId"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="RegistrationDate"
+                       class="form-label">
+                    Registration Date
+                </label>
+
+                <input asp-for="RegistrationDate"
+                       class="form-control"
+                       type="datetime-local" />
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="WorkDate"
+                       class="form-label">
+                    Work Date
+                </label>
+
+                <input asp-for="WorkDate"
+                       class="form-control"
+                       type="date" />
+
+            </div>
+
+            <div class="card mb-4">
+
+                <div class="card-header">
+                    Company
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label asp-for="CompanyPaid"
+                               class="form-label">
+                            Company Paid
+                        </label>
+
+                        <input asp-for="CompanyPaid"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="CompanyIncrease"
+                               class="form-label">
+                            Company Increase
+                        </label>
+
+                        <input asp-for="CompanyIncrease"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                    <div>
+
+                        <label asp-for="CompanyDecrease"
+                               class="form-label">
+                            Company Decrease
+                        </label>
+
+                        <input asp-for="CompanyDecrease"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card mb-4">
+
+                <div class="card-header">
+                    Worker
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label asp-for="WorkerPaid"
+                               class="form-label">
+                            Worker Paid
+                        </label>
+
+                        <input asp-for="WorkerPaid"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="WorkerIncrease"
+                               class="form-label">
+                            Worker Increase
+                        </label>
+
+                        <input asp-for="WorkerIncrease"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                    <div>
+
+                        <label asp-for="WorkerDecrease"
+                               class="form-label">
+                            Worker Decrease
+                        </label>
+
+                        <input asp-for="WorkerDecrease"
+                               class="form-control"
+                               type="number"
+                               step="0.01"
+                               min="0" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+                    Notes
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4"></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Create Work Record
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to List
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

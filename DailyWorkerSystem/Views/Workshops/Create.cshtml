@@ -1,0 +1,65 @@
+﻿@model DailyWorkerSystem.Models.Workshop
+
+@{
+    ViewData["Title"] = "Create Workshop";
+}
+
+<div class="page-header">
+    <h1>Create Workshop</h1>
+    <p>Add a new workshop.</p>
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="WorkshopName"
+                       class="form-label">
+                    Workshop Name
+                </label>
+
+                <input asp-for="WorkshopName"
+                       class="form-control"
+                       placeholder="Enter workshop name" />
+
+                <span asp-validation-for="WorkshopName"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+                    Notes
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Optional notes"></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Create Workshop
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to List
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

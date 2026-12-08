@@ -1,0 +1,63 @@
+﻿@model DailyWorkerSystem.Models.Workshop
+
+@{
+    ViewData["Title"] = "Edit Workshop";
+}
+
+<div class="page-header">
+    <h1>Edit Workshop</h1>
+    <p>Update workshop information.</p>
+</div>
+
+<div class="card form-card">
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <input type="hidden"
+                   asp-for="WorkshopId" />
+
+            <div class="mb-3">
+
+                <label asp-for="WorkshopName"
+                       class="form-label">
+                    Workshop Name
+                </label>
+
+                <input asp-for="WorkshopName"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Notes"
+                       class="form-label">
+                    Notes
+                </label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="4"></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,55 @@
+﻿@model DailyWorkerSystem.Models.Workshop
+
+@{
+    ViewData["Title"] = "Delete Workshop";
+}
+
+<h1>Delete Workshop</h1>
+
+<h3>Are you sure you want to delete this workshop?</h3>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">
+        Workshop Name
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.WorkshopName
+    </dd>
+
+    <dt class="col-sm-3">
+        Company Total
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.CompanyTotal
+    </dd>
+
+    <dt class="col-sm-3">
+        Worker Total
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.WorkerTotal
+    </dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden"
+           asp-for="WorkshopId" />
+
+    <input type="submit"
+           value="Delete"
+           class="btn btn-danger" />
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back to List
+    </a>
+
+</form>

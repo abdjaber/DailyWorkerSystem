@@ -1,0 +1,712 @@
+﻿@model DailyWorkerSystem.Models.Workshop
+
+@{
+    ViewData["Title"] = "Workshop Details";
+
+    var workers = Model.Workers ??
+                  new List<DailyWorkerSystem.Models.Worker>();
+
+    var allRecords = workers
+        .SelectMany(w =>
+            w.WorkRecords ??
+            new List<DailyWorkerSystem.Models.WorkRecord>())
+        .ToList();
+
+
+    // =========================================================
+    // ORIGINAL WORKER DUES
+    // =========================================================
+
+    var originalWorkerDues = allRecords.Sum(r =>
+        r.WorkerPaid);
+
+
+    // =========================================================
+    // TOTAL WORKER DUES
+    // Worker Paid + Worker Increase
+    // =========================================================
+
+    var totalWorkerDues = allRecords.Sum(r =>
+        r.WorkerPaid +
+        r.WorkerIncrease);
+
+
+    // =========================================================
+    // TOTAL COMPANY REQUEST
+    // =========================================================
+
+    var totalCompanyRequest = allRecords.Sum(r =>
+        r.CompanyPaid +
+        r.CompanyIncrease -
+        r.CompanyDecrease);
+
+
+    // =========================================================
+    // COMPANY TOTAL
+    // =========================================================
+
+    var companyTotal = totalCompanyRequest;
+
+
+    // =========================================================
+    // COMPANY PAID
+    // =========================================================
+
+    var companyPaid = Model.CompanyPaidTotal;
+
+
+    // =========================================================
+    // COMPANY REMAINING
+    // =========================================================
+
+    var companyRemaining = companyTotal - companyPaid;
+
+
+    // =========================================================
+    // WORKSHOP PAYMENTS
+    // =========================================================
+
+    var workshopPayments = Model.WorkshopPayments ??
+                           new List<DailyWorkerSystem.Models.WorkshopPayment>();
+
+    var totalWorkshopPayments = workshopPayments.Sum(p =>
+        p.Amount);
+
+
+    // =========================================================
+    // PROFIT
+    // Company Total - Worker Total - Workshop Payments
+    // =========================================================
+
+    var profit = companyTotal -
+                 totalWorkerDues -
+                 totalWorkshopPayments;
+}
+
+
+<div class="workshop-details-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="details-header">
+
+        <div class="page-label">
+            Daily Worker System
+        </div>
+
+        <h1>
+            Workshop Details
+        </h1>
+
+        <p>
+            Financial information and workers assigned to this workshop.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         WORKSHOP NAME
+         ===================================================== -->
+
+    <div class="workshop-title-card">
+
+        <h2>
+            @Model.WorkshopName
+        </h2>
+
+    </div>
+
+
+    <!-- =====================================================
+         FINANCIAL SUMMARY
+         ===================================================== -->
+
+    <div class="workshop-summary-grid">
+
+
+        <!-- COMPANY -->
+
+        <div class="summary-card">
+
+            <h3>
+                Company
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Company Total
+                </span>
+
+                <strong>
+                    @companyTotal.ToString("0.00")
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Company Paid
+                </span>
+
+                <strong>
+                    @companyPaid.ToString("0.00")
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Company Remaining
+                </span>
+
+                <strong>
+                    @companyRemaining.ToString("0.00")
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- WORKERS -->
+
+        <div class="summary-card">
+
+            <h3>
+                Workers
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Original Worker Dues
+                </span>
+
+                <strong>
+                    @originalWorkerDues.ToString("0.00")
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Total Worker Dues
+                </span>
+
+                <strong>
+                    @totalWorkerDues.ToString("0.00")
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Workers Count
+                </span>
+
+                <strong>
+                    @workers.Count
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPANY REQUEST -->
+
+        <div class="summary-card request-card">
+
+            <h3>
+                Company Request
+            </h3>
+
+            <div class="big-number">
+                @totalCompanyRequest.ToString("0.00")
+            </div>
+
+            <p>
+                Total amount to request from company
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROFIT
+         ===================================================== -->
+
+    <div class="profit-card">
+
+        <h3>
+            Profit
+        </h3>
+
+        <div class="profit-number">
+            @profit.ToString("0.00")
+        </div>
+
+        <p>
+            Company Total - Worker Total - Workshop Payments
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         COMPANY PAYMENTS
+         ===================================================== -->
+
+    <div class="section-block">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Company Payments
+                </h2>
+
+                <p>
+                    Payments received from the company.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="CompanyPayments"
+               asp-action="Create"
+               asp-route-workshopId="@Model.WorkshopId"
+               class="add-workrecord-btn">
+
+                <span class="plus-icon">
+                    +
+                </span>
+
+                Add Company Payment
+
+            </a>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-container">
+
+                <table class="details-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                NOTES
+                            </th>
+
+                            <th>
+                                ACTIONS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (Model.CompanyPayments != null &&
+                             Model.CompanyPayments.Any())
+                        {
+                            foreach (var payment in Model.CompanyPayments)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @payment.PaymentDate.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td class="money-cell">
+                                        @payment.Amount.ToString("0.00")
+                                    </td>
+
+                                    <td>
+                                        @payment.Notes
+                                    </td>
+
+                                    <td>
+
+                                        <form asp-controller="CompanyPayments"
+                                              asp-action="Delete"
+                                              asp-route-id="@payment.CompanyPaymentId"
+                                              method="post"
+                                              class="inline-form">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="small-delete-btn">
+
+                                                Delete
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="4"
+                                    class="empty-cell">
+
+                                    No company payments yet.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         WORKSHOP PAYMENTS
+         ===================================================== -->
+
+    <div class="section-block">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Workshop Payments
+                </h2>
+
+                <p>
+                    Expenses paid for this workshop.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="WorkshopPayments"
+               asp-action="Create"
+               asp-route-workshopId="@Model.WorkshopId"
+               class="add-workrecord-btn">
+
+                <span class="plus-icon">
+                    +
+                </span>
+
+                Add Workshop Payment
+
+            </a>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-container">
+
+                <table class="details-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                NOTES
+                            </th>
+
+                            <th>
+                                ACTIONS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (workshopPayments.Any())
+                        {
+                            foreach (var payment in workshopPayments)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @payment.PaymentDate.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td class="money-cell">
+                                        @payment.Amount.ToString("0.00")
+                                    </td>
+
+                                    <td>
+                                        @payment.Notes
+                                    </td>
+
+                                    <td>
+
+                                        <form asp-controller="WorkshopPayments"
+                                              asp-action="Delete"
+                                              asp-route-id="@payment.WorkshopPaymentId"
+                                              method="post"
+                                              class="inline-form">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="small-delete-btn">
+
+                                                Delete
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="4"
+                                    class="empty-cell">
+
+                                    No workshop payments yet.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         WORKERS
+         ===================================================== -->
+
+    <div class="section-block">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Workers
+                </h2>
+
+                <p>
+                    Workers assigned to this workshop and their totals.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-container">
+
+                <table class="details-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                WORKER
+                            </th>
+
+                            <th>
+                                WORK TYPE
+                            </th>
+
+                            <th>
+                                ORIGINAL WORKER DUES
+                            </th>
+
+                            <th>
+                                TOTAL WORKER DUES
+                            </th>
+
+                            <th>
+                                COMPANY TOTAL
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (workers.Any())
+                        {
+                            foreach (var worker in workers)
+                            {
+                                var workerRecords =
+                                    worker.WorkRecords ??
+                                    new List<DailyWorkerSystem.Models.WorkRecord>();
+
+
+                                var workerOriginalDues =
+                                    workerRecords.Sum(r =>
+                                        r.WorkerPaid);
+
+
+                                // Worker Dues =
+                                // Worker Paid + Worker Increase
+
+                                var workerDues =
+                                    workerRecords.Sum(r =>
+                                        r.WorkerPaid +
+                                        r.WorkerIncrease);
+
+
+                                var workerCompanyTotal =
+                                    workerRecords.Sum(r =>
+                                        r.CompanyPaid +
+                                        r.CompanyIncrease -
+                                        r.CompanyDecrease);
+
+
+                                <tr>
+
+                                    <td>
+                                        @worker.WorkerName
+                                    </td>
+
+                                    <td>
+                                        @worker.WorkType
+                                    </td>
+
+                                    <td class="money-cell">
+                                        @workerOriginalDues.ToString("0.00")
+                                    </td>
+
+                                    <td class="money-cell">
+                                        @workerDues.ToString("0.00")
+                                    </td>
+
+                                    <td class="money-cell">
+                                        @workerCompanyTotal.ToString("0.00")
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="5"
+                                    class="empty-cell">
+
+                                    No workers assigned to this workshop.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACTIONS
+         ===================================================== -->
+
+    <div class="details-actions">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.WorkshopId"
+           class="btn btn-primary">
+
+            Edit Workshop
+
+        </a>
+
+
+        <a asp-action="Index"
+           class="btn secondary-btn">
+
+            Back to Workshops
+
+        </a>
+
+    </div>
+
+
+</div>
